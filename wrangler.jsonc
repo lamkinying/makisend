@@ -149,6 +149,47 @@
     ]
   },
 
+  // === 经典命名环境（仅供 CLI / CI 使用：wrangler d1 migrations apply ... --env preview）===
+  // "previews" 块（上面）只在 Cloudflare 自动创建/更新 Preview "dev" 时生效，
+  // wrangler 的 d1/queues 命令行工具不会读取它。这里单独声明一份相同的 dev 数据库
+  // 信息，专门让 --env preview 能够被 CLI 解析到。
+  "env": {
+    "preview": {
+      "d1_databases": [
+        {
+          "binding": "makisend_db",
+          "database_name": "makisend-worker-dev",
+          "database_id": "61c1163b-2f3f-4e1c-8431-a58c3da7e615",
+          "migrations_dir": "./backend/drizzle",
+          "migrations_pattern": "backend/drizzle/*.sql"
+        }
+      ],
+      "queues": {
+        "producers": [
+          { "binding": "SEND_EMAIL_QUEUE", "queue": "makisend-send-email-dev" },
+          { "binding": "SEND_EMAIL_DLQ", "queue": "makisend-send-email-dlq-dev" }
+        ],
+        "consumers": [
+          {
+            "queue": "makisend-send-email-dev",
+            "max_batch_size": 10,
+            "max_batch_timeout": 5,
+            "max_retries": 3,
+            "retry_delay": 30,
+            "dead_letter_queue": "makisend-send-email-dlq-dev"
+          }
+        ]
+      },
+      "workflows": [
+        {
+          "name": "makisend-send-email-dev",
+          "binding": "SEND_EMAIL_WORKFLOW",
+          "class_name": "SendEmailWorkflow"
+        }
+      ]
+    }
+  },
+
   // Daily: SMTP health checks and the new-release check. Hourly: key rotation.
   "triggers": {
     "crons": ["17 3 * * *", "17 * * * *"]
