@@ -108,6 +108,7 @@
   ],
 
   // === Preview（dev）===
+  // Do not add Queue consumers, Cron Triggers, or production routes to previews. These do not target Previews. (不要把 Queue consumers、Cron Triggers 或生产路由加到 previews 块里——这些配置不会对 Preview 生效)
   "previews": {
     "d1_databases": [
       {
