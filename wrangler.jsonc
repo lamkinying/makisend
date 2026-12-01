@@ -22,7 +22,7 @@
   // === 自定义域：生产和预览（预览地址是 <preview名>.makisend.qeeu.cn） ===
   "routes": [
     {
-      "pattern": "makisend.qeeu.cn",
+      "pattern": "makisend.qeeu.top",
       "custom_domain": true,
       "previews_enabled": true
     }
